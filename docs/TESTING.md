@@ -36,3 +36,4 @@
 | Stage 2 | 2026-12-10 | AI Service Foundation (`pytest -v`) | 4 | 4 | 0 | Verified `/health`, Request ID propagation, `/ready` unreachable fallback, HMAC signature generation |
 | Stage 2 | 2026-12-10 | Frontend Production Build (`vite build`) | 1 | 1 | 0 | 1,643 modules transformed; `dist/` generated cleanly in 26.49s |
 | Stage 2 | 2026-12-10 | Live Local Integration Probe | 5 | 5 | 0 | Verified live HTTP 200 on `:8000/health`, `:8000/ready` (Node HMAC 200), `:5000/api/v1/health`, `:5173/api/v1/health`, and HTTP 503 degraded on `:5000/api/v1/ready` |
+| Stage 3 | 2026-12-10 | Full Backend Suite (`npm test` w/ `MongoMemoryReplSet`) | 21 | 21 | 0 | 6 test files: Foundation (8), Auth/RBAC/Tenancy (5), Inventory/CRM (3), Orders/Procurement (2), Finance/Shipments/Dashboard (2), Seed Script (1). Fixed `partialFilterExpression` index bug on `Order` & `Payment`. |

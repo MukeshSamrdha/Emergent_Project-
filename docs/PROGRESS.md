@@ -1,6 +1,6 @@
 # StockPilot — Development Progress Tracker
 
-**Current Stage:** Stage 2 — Project Foundation (Completed, Awaiting User Approval for Stage 3)  
+**Current Stage:** Stage 3 — Core Business Implementation (Completed, Awaiting User Approval for Stage 4)  
 **Last Updated:** 2026-12-10  
 
 ---
@@ -28,19 +28,20 @@
 - [x] Frontend Vite + React 18 + Router + Axios + custom CSS design tokens + Overview & System Status pages
 - [x] Stage 2 automated tests & live service communication verified (8/8 Vitest, 4/4 Pytest, Vite production build, live HTTP checks across ports 5000/8000/5173)
 - [ ] Verify live MongoDB & Redis connection once local Docker/binaries or Atlas/Redis Cloud URIs are configured
-- [ ] **Gate:** User approval before starting Stage 3
+- [x] **Gate:** User approval before starting Stage 3
 
-## Stage 3: Core Business Implementation (Pending)
-- [ ] Module A: Auth, Argon2id, JWT + refresh rotation, RBAC, Org onboarding & user invitations
-- [ ] Module C: Categories, Products, Inventory & immutable `InventoryTransactions` ledger
-- [ ] Module D: Customers & Suppliers + `SupplierProducts` comparison
-- [ ] Module E: Orders lifecycle & atomic stock reservation/release/deduction
-- [ ] Module F: Procurement, PO approval & Goods Receipt
-- [ ] Module G: Invoices, Payments & Razorpay webhook verification
-- [ ] Module H: Shipments & Delivery tracking
-- [ ] Module I & B: Notifications, AuditLogs & Dashboard aggregations
-- [ ] Realistic multi-tenant seed script (2 businesses, 30+ products each, historical records)
-- [ ] Stage 3 Vitest + Supertest verification
+## Stage 3: Core Business Implementation (Completed — Verified via MongoMemoryReplSet Integration Suite)
+- [x] Module A: Auth, Argon2id, JWT + refresh rotation & reuse detection, 10-role RBAC, Org onboarding & user invitations
+- [x] Module C: Categories, Products, Inventory & immutable `InventoryTransactions` ledger with concurrency protection
+- [x] Module D: Customers & Suppliers + `SupplierProducts` weighted deterministic comparison
+- [x] Module E: Orders lifecycle, Idempotency-Key deduplication, strict state machine & atomic stock reservation/release
+- [x] Module F: Procurement, replenishment recommendations, PO approval & full/partial Goods Receipt
+- [x] Module G: Invoices, manual & Razorpay payments, HMAC verification & duplicate webhook idempotency
+- [x] Module H: Shipments, dispatch stock deduction & delivery confirmation
+- [x] Module I & B: Notifications, AuditLogs & real MongoDB Dashboard aggregations
+- [x] Realistic multi-tenant seed script (`superadmin` + 2 businesses, 32 products each, historical records)
+- [x] Stage 3 Vitest + Supertest verification (6 test files, 21/21 tests passing)
+- [ ] **Gate:** User approval before starting Stage 4
 
 ## Stage 4: Multi-Agent AI Implementation (Pending)
 - [ ] Internal tool APIs (`/api/internal/tools/*`) with HMAC + RBAC + tenant validation

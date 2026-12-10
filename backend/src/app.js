@@ -13,6 +13,23 @@ import { sanitizeRequestMiddleware } from './middleware/sanitize.js';
 import { notFoundHandler, globalErrorHandler } from './middleware/errorHandler.js';
 import healthRoutes from './routes/healthRoutes.js';
 import internalRoutes from './routes/internalRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import organizationRoutes from './routes/organizationRoutes.js';
+import userRoutes from './routes/userRoutes.js';
+import auditRoutes from './routes/auditRoutes.js';
+import superAdminRoutes from './routes/superAdminRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
+import productRoutes from './routes/productRoutes.js';
+import inventoryRoutes from './routes/inventoryRoutes.js';
+import customerRoutes from './routes/customerRoutes.js';
+import supplierRoutes from './routes/supplierRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import procurementRoutes from './routes/procurementRoutes.js';
+import invoiceRoutes from './routes/invoiceRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
+import shipmentRoutes from './routes/shipmentRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -75,6 +92,23 @@ export function createApp() {
 
   // Routes
   app.use('/api/v1', healthRoutes);
+  app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/organizations', organizationRoutes);
+  app.use('/api/v1/users', userRoutes);
+  app.use('/api/v1/audit-logs', auditRoutes);
+  app.use('/api/v1/super-admin', superAdminRoutes);
+  app.use('/api/v1/categories', categoryRoutes);
+  app.use('/api/v1/products', productRoutes);
+  app.use('/api/v1/inventory', inventoryRoutes);
+  app.use('/api/v1/customers', customerRoutes);
+  app.use('/api/v1/suppliers', supplierRoutes);
+  app.use('/api/v1/notifications', notificationRoutes);
+  app.use('/api/v1/orders', orderRoutes);
+  app.use('/api/v1/procurement', procurementRoutes);
+  app.use('/api/v1/invoices', invoiceRoutes);
+  app.use('/api/v1/payments', paymentRoutes);
+  app.use('/api/v1/shipments', shipmentRoutes);
+  app.use('/api/v1/dashboard', dashboardRoutes);
   app.use('/api/internal', internalRoutes);
 
   // 404 & Global Error Handler

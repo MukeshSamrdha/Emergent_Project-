@@ -16,6 +16,9 @@ const envSchema = Joi.object({
   AI_SERVICE_URL: Joi.string().uri({ allowRelative: false }).default('http://localhost:8000'),
   INTERNAL_SERVICE_TOKEN: Joi.string().min(16).default('dev-internal-service-token-change-prod'),
   INTERNAL_HMAC_SECRET: Joi.string().min(16).default('dev-internal-hmac-secret-change-prod'),
+  RAZORPAY_KEY_ID: Joi.string().allow('').default(''),
+  RAZORPAY_KEY_SECRET: Joi.string().allow('').default(''),
+  RAZORPAY_WEBHOOK_SECRET: Joi.string().allow('').default(''),
   APP_BASE_URL: Joi.string().uri().default('http://localhost:5173'),
   LOG_LEVEL: Joi.string().valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent').default('info'),
 }).unknown(true);
@@ -51,6 +54,9 @@ export const env = {
   aiServiceUrl: value.AI_SERVICE_URL.replace(/\/+$/, ''),
   internalServiceToken: value.INTERNAL_SERVICE_TOKEN,
   internalHmacSecret: value.INTERNAL_HMAC_SECRET,
+  razorpayKeyId: value.RAZORPAY_KEY_ID,
+  razorpayKeySecret: value.RAZORPAY_KEY_SECRET,
+  razorpayWebhookSecret: value.RAZORPAY_WEBHOOK_SECRET,
   appBaseUrl: value.APP_BASE_URL,
   logLevel: value.NODE_ENV === 'test' ? 'silent' : value.LOG_LEVEL,
 };

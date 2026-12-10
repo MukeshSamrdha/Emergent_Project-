@@ -1,6 +1,6 @@
 # StockPilot — Agentic AI-Powered Business Operations Platform
 
-**Status:** Stage 2 (Project Foundation) Complete — Backend, AI Service, and Frontend foundations implemented and verified; awaiting MongoDB/Redis credentials or Docker for DB connectivity and Stage 3 approval.
+**Status:** Stage 3 (Core Business Backend Modules A–I) Complete — 21/21 automated integration tests passing; awaiting Stage 4 (Multi-Agent AI) approval.
 
 StockPilot is a multi-tenant B2B SaaS ERP & Operations Platform for wholesale distributors and inventory-intensive SMEs, powered by a supervisor-orchestrated multi-agent AI system (LangChain + LangGraph + FastAPI) backed by a deterministic Node.js/Express + MongoDB + Redis/BullMQ core.
 
