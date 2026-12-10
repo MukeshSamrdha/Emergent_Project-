@@ -30,6 +30,8 @@ import invoiceRoutes from './routes/invoiceRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import shipmentRoutes from './routes/shipmentRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
+import approvalRoutes from './routes/approvalRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -109,6 +111,8 @@ export function createApp() {
   app.use('/api/v1/payments', paymentRoutes);
   app.use('/api/v1/shipments', shipmentRoutes);
   app.use('/api/v1/dashboard', dashboardRoutes);
+  app.use('/api/v1/approvals', approvalRoutes);
+  app.use('/api/v1/ai', aiRoutes);
   app.use('/api/internal', internalRoutes);
 
   // 404 & Global Error Handler

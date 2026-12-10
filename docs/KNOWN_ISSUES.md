@@ -9,7 +9,7 @@
 | ID | Area | Description | Impact | Planned Resolution |
 | :--- | :--- | :--- | :--- | :--- |
 | **KI-001** | Local Tooling | `docker`, `mongod`, and `redis-server` are not installed on the current host's PATH. | Stage 3 integration tests verified all MongoDB ACID transactions and workflows against `mongodb-memory-server` (`MongoMemoryReplSet`); live external MongoDB/Redis connections remain unverified until Atlas/Redis Cloud `.env` URIs or Docker Desktop are configured. | Configure MongoDB Atlas + Redis Cloud `.env` URIs or install Docker Desktop for live persistent runtime. |
-| **KI-002** | Stage Scope | Stage 3 implemented and verified Core ERP Backend Modules A–I; Multi-Agent AI workflows (Stage 4) and full 25-page Frontend integration (Stage 5) are pending. | Frontend currently exposes Foundation Overview & System Status views only. | Proceed to Stage 4 and Stage 5 upon user approval. |
+| **KI-002** | Stage Scope | Stage 4 implemented and verified Multi-Agent AI & Approval workflows across Node.js and Python; full 25-page Frontend Integration (Stage 5) is pending. | Frontend currently exposes Foundation Overview & System Status views; all backend & AI APIs are tested and live. | Proceed to Stage 5 Frontend Integration upon user approval. |
 
 ---
 

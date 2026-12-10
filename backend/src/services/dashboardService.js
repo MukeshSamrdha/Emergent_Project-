@@ -5,6 +5,8 @@ import { Inventory } from '../models/Inventory.js';
 import { Invoice } from '../models/Invoice.js';
 import { Supplier } from '../models/Supplier.js';
 import { AuditLog } from '../models/AuditLog.js';
+import { AgentExecution } from '../models/AgentExecution.js';
+import { Approval } from '../models/Approval.js';
 import { round2 } from '../utils/dbHelpers.js';
 import { getLowStockProducts } from './inventoryService.js';
 
@@ -35,6 +37,8 @@ export async function getDashboardSummary(organizationId, { from, to } = {}) {
     topProductsAgg,
     suppliers,
     recentActivities,
+    recentExecutions,
+    pendingApprovalsCount,
   ] = await Promise.all([
     Order.aggregate([
       { $match: orderMatch },
@@ -123,6 +127,15 @@ export async function getDashboardSummary(organizationId, { from, to } = {}) {
       .select('companyName reliabilityScore averageLeadTimeDays totalOrdersCount')
       .lean(),
     AuditLog.find({ organizationId: orgId }).sort({ createdAt: -1 }).limit(10).lean(),
+    AgentExecution.find({
+      organizationId: orgId,
+      status: { $in: ['COMPLETED', 'WAITING_FOR_APPROVAL'] },
+    })
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .select('agentName taskDescription status createdAt approvalIds finalOutput.reply')
+      .lean(),
+    Approval.countDocuments({ organizationId: orgId, status: 'PENDING' }),
   ]);
 
   const orderStats = orderAgg[0] || {
@@ -151,12 +164,20 @@ export async function getDashboardSummary(organizationId, { from, to } = {}) {
       outstandingPayments: round2(recStats.outstandingPayments),
       overdueInvoicesCount: recStats.overdueCount,
       overdueInvoicesAmount: round2(recStats.overdueAmount),
+      pendingApprovalsCount,
     },
     lowStockProducts: lowStockItems.slice(0, 10),
     topSellingProducts: topProductsAgg,
     supplierPerformance: suppliers,
     recentActivities,
-    aiInsights: [],
+    aiInsights: recentExecutions.map((ex) => ({
+      executionId: String(ex._id),
+      agentName: ex.agentName,
+      taskDescription: ex.taskDescription,
+      status: ex.status,
+      summary: ex.finalOutput?.reply || '',
+      createdAt: ex.createdAt,
+    })),
   };
 }
 

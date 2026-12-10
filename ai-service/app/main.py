@@ -1,16 +1,26 @@
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import hmac
 import re
 from urllib.parse import urlparse
 import uuid
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 import httpx
 
+from app.agents.graph import run_agent_workflow
+from app.analytics.forecasting import compute_demand_forecast
 from app.core.config import get_settings
 from app.core.logging import configure_logging, logger
-from app.core.security import build_internal_headers
+from app.core.security import build_internal_headers, compute_internal_signature
+from app.schemas.agent import (
+    AgentExecuteRequest,
+    AgentExecuteResponse,
+    DemandForecastRequest,
+    DemandForecastResponse,
+)
 from app.schemas.common import HealthResponse, ReadinessResponse
 
 SAFE_REQUEST_ID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -100,4 +110,60 @@ async def ready(request: Request):
         backend_internal=backend_status,
         llm_configured=settings.has_llm_key,
         timestamp=datetime.now(timezone.utc).isoformat(),
+    )
+
+
+async def _verify_incoming_internal_auth(request: Request) -> None:
+    settings = get_settings()
+    token = request.headers.get("x-internal-token", "")
+    ts_str = request.headers.get("x-internal-timestamp", "")
+    sig = request.headers.get("x-internal-signature", "")
+
+    if not token or not ts_str or not sig:
+        raise HTTPException(status_code=401, detail="Missing internal authentication headers")
+
+    if not hmac.compare_digest(token, settings.internal_service_token):
+        raise HTTPException(status_code=403, detail="Invalid internal service token")
+
+    raw_bytes = await request.body()
+    expected = compute_internal_signature(
+        secret=settings.internal_hmac_secret,
+        timestamp=ts_str,
+        method=request.method,
+        path=request.url.path,
+        raw_body=raw_bytes.decode("utf-8") if raw_bytes else "",
+        org_id=request.headers.get("x-tenant-org-id", ""),
+        user_id=request.headers.get("x-tenant-user-id", ""),
+        role=request.headers.get("x-tenant-role", ""),
+    )
+    if not hmac.compare_digest(sig, expected):
+        raise HTTPException(status_code=403, detail="Invalid internal HMAC signature")
+
+
+@app.post("/v1/agent/execute", response_model=AgentExecuteResponse)
+async def execute_agent(payload: AgentExecuteRequest, request: Request):
+    await _verify_incoming_internal_auth(request)
+    settings = get_settings()
+    try:
+        return await asyncio.wait_for(
+            run_agent_workflow(payload, settings),
+            timeout=float(settings.agent_timeout_seconds),
+        )
+    except asyncio.TimeoutError:
+        return JSONResponse(
+            status_code=504,
+            content={
+                "success": False,
+                "error": {"code": "AGENT_TIMEOUT", "message": "Agent workflow execution timed out."},
+            },
+        )
+
+
+@app.post("/v1/analytics/forecast-demand", response_model=DemandForecastResponse)
+async def forecast_demand(payload: DemandForecastRequest, request: Request):
+    await _verify_incoming_internal_auth(request)
+    return compute_demand_forecast(
+        product_id=payload.product_id,
+        horizon_days=payload.horizon_days,
+        historical_series=payload.historical_series,
     )

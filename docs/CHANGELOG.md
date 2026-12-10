@@ -29,3 +29,19 @@ All notable changes to StockPilot are documented in this file.
 - **Modules E & F (Orders & Procurement):** `Order`, `OrderItem`, `PurchaseOrder`, `PurchaseOrderItem` models; strict order state machine (`422` on invalid transitions); `Idempotency-Key` order creation; atomic reservation/release; replenishment shortfall calculation; PO approval and partial/full goods receipt updating supplier reliability.
 - **Modules G, H, I & B (Finance, Shipments, Notifications, Dashboard):** `Invoice`, `Payment`, `Shipment`, `Notification` models; Razorpay order creation, server-side HMAC verification, and idempotent raw-body webhook handler; shipment dispatch/delivery stock deduction; real MongoDB Dashboard KPI & sales aggregations; BullMQ queue infrastructure (`src/workers/queues.js`).
 - **Seed & Verification:** Multi-tenant seed script (`src/scripts/seed.js`) with 1 super-admin + 2 isolated businesses (32 products each + historical transactions); `partialFilterExpression` compound unique indexes on `Order` and `Payment`; 21/21 Vitest + Supertest integration tests passing against `MongoMemoryReplSet`.
+
+---
+
+## [0.4.0] - 2026-12-10 — Stage 4: Multi-Agent AI Implementation
+### Added
+- **Node.js AI Gateway, Internal Tools & Approval Engine:**
+  - Models: `Conversation`, `AgentExecution`, `AgentToolCall`, `Approval`.
+  - Controlled internal tool endpoints (`/api/internal/tools/*`) enforcing HMAC auth, tenant ownership, per-tool RBAC permissions, and `AgentToolCall` logging.
+  - Approval Centre API (`/api/v1/approvals`) verifying payload hashes and executing approved POs, order drafts, payment reminders, and stock adjustments with `AGENT_APPROVED` audit logs.
+  - AI Gateway (`/api/v1/ai`) with conversation memory, order-parse endpoint, execution trace viewer, demand forecasting proxy, and `503` graceful fallback when `ai-service` is down.
+  - Dashboard KPI summary updated to include `pendingApprovalsCount` and recent `aiInsights`.
+- **Python LangGraph Multi-Agent Service (`ai-service`):**
+  - Compiled LangGraph `StateGraph` orchestrating `Supervisor`, `Order Intelligence`, `Inventory Intelligence`, `Procurement`, `Finance`, `Business Analytics`, and `Fulfilment` agents.
+  - Prompt-injection detection & `<UNTRUSTED_USER_INPUT>` wrapping (`app/agents/security.py`), token-ranked SKU matching, and optional grounded LLM adapter (`app/agents/llm_adapter.py`) with graceful fallback.
+  - NumPy statistical demand forecasting (explicit `is_prediction: True` & confidence intervals) and Modified Z-score (MAD) inventory anomaly detection (`app/analytics/forecasting.py`).
+- **Verification:** 11/11 Python Pytest tests, 24/24 Backend Vitest tests, and live Node <-> Python end-to-end verification of the multi-agent order -> shortage -> supplier comparison -> PO draft -> approval workflow.
