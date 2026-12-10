@@ -1,6 +1,6 @@
 # StockPilot — Development Progress Tracker
 
-**Current Stage:** Stage 1 — Requirements & Product Design (Completed, Awaiting User Approval for Stage 2)  
+**Current Stage:** Stage 2 — Project Foundation (Completed, Awaiting User Approval for Stage 3)  
 **Last Updated:** 2026-12-10  
 
 ---
@@ -18,15 +18,17 @@
 - [x] Author `BUSINESS_LOGIC.md` (inventory ledger rules, order/PO state machines, formulas)
 - [x] Author `SECURITY.md` & `THREAT_MODEL.md`
 - [x] Author baseline `TESTING.md`, `DEPLOYMENT.md`, `ENVIRONMENT_VARIABLES.md`, `DECISIONS.md`, `CHANGELOG.md`, `KNOWN_ISSUES.md`, `USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `DEMO_GUIDE.md`
-- [ ] **Gate:** User review and explicit approval of Stage 1 architecture & plan before starting Stage 2
+- [x] **Gate:** User review and explicit approval of Stage 1 architecture & plan before starting Stage 2
 
-## Stage 2: Project Foundation (Pending)
-- [ ] Monorepo scaffolding (`frontend/`, `backend/`, `ai-service/`, `nginx/`, `docker-compose.yml`)
-- [ ] Backend Express setup (config, Pino logging, request IDs, Helmet, CORS, error handler, `/health`, `/ready`)
-- [ ] MongoDB & Redis/BullMQ connections verified
-- [ ] Python FastAPI AI service skeleton (`/health`, `/ready`, Pydantic config, internal HMAC auth)
-- [ ] Frontend Vite + React + Router + custom CSS design tokens + shell layout
-- [ ] Stage 2 verification & tests executed
+## Stage 2: Project Foundation (Completed — Pending MongoDB/Redis Connection Verification)
+- [x] Monorepo scaffolding (`frontend/`, `backend/`, `ai-service/`, `nginx/`, `docker-compose.yml`, `.gitignore`)
+- [x] Backend Express setup (Joi env validation, Pino logging + redaction, Request IDs, Helmet, CORS, rate limiting, NoSQL sanitizer, global error handler, `/api/v1/health`, `/api/v1/ready`, `/api/internal/health` HMAC auth)
+- [x] MongoDB & Redis/BullMQ graceful connection managers (verified degraded fallback when offline)
+- [x] Python FastAPI AI service skeleton (`/health`, `/ready`, Pydantic settings, structlog, internal HMAC auth, `pyproject.toml`)
+- [x] Frontend Vite + React 18 + Router + Axios + custom CSS design tokens + Overview & System Status pages
+- [x] Stage 2 automated tests & live service communication verified (8/8 Vitest, 4/4 Pytest, Vite production build, live HTTP checks across ports 5000/8000/5173)
+- [ ] Verify live MongoDB & Redis connection once local Docker/binaries or Atlas/Redis Cloud URIs are configured
+- [ ] **Gate:** User approval before starting Stage 3
 
 ## Stage 3: Core Business Implementation (Pending)
 - [ ] Module A: Auth, Argon2id, JWT + refresh rotation, RBAC, Org onboarding & user invitations

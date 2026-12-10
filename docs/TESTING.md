@@ -32,3 +32,7 @@
 | Stage | Date | Suite | Executed | Passed | Failed | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Stage 1 | 2026-12-10 | Documentation / Design Review | N/A (Pre-code stage) | - | - | Stage 1 contains specifications only; runtime tests begin in Stage 2. |
+| Stage 2 | 2026-12-10 | Backend Foundation (`vitest run`) | 8 | 8 | 0 | Verified `/health`, Request ID, `/ready` degraded 503, 404 envelope, NoSQL sanitizer, HMAC internal auth |
+| Stage 2 | 2026-12-10 | AI Service Foundation (`pytest -v`) | 4 | 4 | 0 | Verified `/health`, Request ID propagation, `/ready` unreachable fallback, HMAC signature generation |
+| Stage 2 | 2026-12-10 | Frontend Production Build (`vite build`) | 1 | 1 | 0 | 1,643 modules transformed; `dist/` generated cleanly in 26.49s |
+| Stage 2 | 2026-12-10 | Live Local Integration Probe | 5 | 5 | 0 | Verified live HTTP 200 on `:8000/health`, `:8000/ready` (Node HMAC 200), `:5000/api/v1/health`, `:5173/api/v1/health`, and HTTP 503 degraded on `:5000/api/v1/ready` |

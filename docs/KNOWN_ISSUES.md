@@ -1,6 +1,6 @@
 # StockPilot — Known Issues & Limitations
 
-**Last Updated:** 2026-12-10 (Stage 1)  
+**Last Updated:** 2026-12-10 (Stage 2)  
 
 ---
 
@@ -8,8 +8,8 @@
 
 | ID | Area | Description | Impact | Planned Resolution |
 | :--- | :--- | :--- | :--- | :--- |
-| **KI-001** | Local Tooling | `docker`, `mongod`, and `redis-server` are not installed on the current host's PATH. | Containerized Docker Compose, MongoDB replica set, and Redis runtime checks in Stage 2/3 will require either MongoDB Atlas + Redis Cloud URIs, local binary installation, or Docker Desktop. | Documented in `DEPLOYMENT.md`; check/configure runtime targets before Stage 2 verification. |
-| **KI-002** | Stage Scope | Stage 1 covers architecture and specifications only; application code has not been scaffolded yet. | No executable code or runtime tests exist yet. | Implement Stage 2 foundation upon user approval. |
+| **KI-001** | Local Tooling | `docker`, `mongod`, and `redis-server` are not installed on the current host's PATH. | Backend, AI service, and frontend start and communicate cleanly, while `/api/v1/ready` reports `degraded` (`503`) for MongoDB and Redis until URIs or local services are provided. | Configure MongoDB Atlas + Redis Cloud `.env` URIs or install Docker Desktop before Stage 3 DB verification. |
+| **KI-002** | Stage Scope | Stage 2 covers platform foundation only; domain models and ERP routes are scheduled for Stage 3. | Only health, readiness, security middleware, and system diagnostics UI are active in Stage 2. | Implement Stage 3 core business modules upon user approval. |
 
 ---
 
