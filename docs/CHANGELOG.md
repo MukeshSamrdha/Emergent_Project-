@@ -45,3 +45,15 @@ All notable changes to StockPilot are documented in this file.
   - Prompt-injection detection & `<UNTRUSTED_USER_INPUT>` wrapping (`app/agents/security.py`), token-ranked SKU matching, and optional grounded LLM adapter (`app/agents/llm_adapter.py`) with graceful fallback.
   - NumPy statistical demand forecasting (explicit `is_prediction: True` & confidence intervals) and Modified Z-score (MAD) inventory anomaly detection (`app/analytics/forecasting.py`).
 - **Verification:** 11/11 Python Pytest tests, 24/24 Backend Vitest tests, and live Node <-> Python end-to-end verification of the multi-agent order -> shortage -> supplier comparison -> PO draft -> approval workflow.
+
+---
+
+## [0.5.0] - 2026-12-10 — Stage 5: Frontend Integration (All 25 Pages)
+### Added
+- Built complete custom CSS design system (`src/styles/global.css` + `tokens.css`), responsive `AppShell` sidebar/topbar, reusable `ui.jsx` components (`PageHeader`, `StatusBadge`, `Modal`, `LoadingState`, `ErrorBanner`, `EmptyState`), `AuthContext`, and `ToastContext`.
+- Upgraded Axios client (`src/api/client.js`) with in-memory Bearer token attachment and automatic `HttpOnly` cookie refresh retry interceptor.
+- Implemented all 25 application views wired to live Stage 3 & Stage 4 APIs:
+  - Public & Auth: `LandingPage`, `RegisterPage`, `LoginPage` (including forgot/reset password, invite acceptance, email verification, and quick demo logins), `OnboardingPage`, `SystemStatusPage`.
+  - Core ERP: `DashboardPage` (Recharts AreaChart + date filters), `InventoryPage`, `ProductDetailsPage` (ledger, supplier comparison, AI demand forecast), `CustomersPage`, `SuppliersPage` (catalog mapping & comparison tool), `OrdersPage` (multi-line builder + AI parser), `OrderDetailsPage`, `ProcurementPage`, `PurchaseOrdersPage` (partial/full goods receipt), `FinancePage`, `InvoicesPage` (payments & Razorpay test order), `PaymentsPage`, `ShipmentsPage`, `ReportsPage` (Recharts BarChart + CSV export).
+  - Agentic AI & Settings: `AiAssistantPage`, `AgentActivityPage`, `ApprovalCentrePage`, `NotificationsPage`, `UsersManagementPage` (incl. Super Admin tenant controls), `OrganizationSettingsPage` (incl. audit logs), `ProfileSecurityPage` (session revocation).
+- Verified production Vite bundle (`npm run build`: 2,086 modules transformed cleanly).

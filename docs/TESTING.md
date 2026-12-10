@@ -40,3 +40,4 @@
 | Stage 4 | 2026-12-10 | AI Service Suite (`pytest -v`) | 11 | 11 | 0 | Verified prompt-injection guard, order parsing, linear demand forecast, MAD anomaly detection, HMAC enforcement, LangGraph multi-hop PO proposal, LLM failure fallback |
 | Stage 4 | 2026-12-10 | Full Backend Suite (`npm test` incl. `stage4.aiAndApprovals.test.js`) | 24 | 24 | 0 | Added RBAC internal tool denial + `AgentToolCall` logging, Approval Centre PO execution + `AuditLog`, and `503` AI outage graceful degradation |
 | Stage 4 | 2026-12-10 | Live Node <-> Python Multi-Agent Probe | 4 | 4 | 0 | Verified live `/api/v1/ai/orders/parse` (`ORDER_INTELLIGENCE -> INVENTORY -> PROCUREMENT`), 12 logged tool calls, Approval execution (`PO APPROVED`), and `/api/v1/ai/forecasts/demand` |
+| Stage 5 | 2026-12-10 | Frontend Production Build (`vite build`) | 1 | 1 | 0 | All 25 pages & Recharts/Lucide/Router dependencies bundled cleanly (2,086 modules transformed in 29.20s) |
