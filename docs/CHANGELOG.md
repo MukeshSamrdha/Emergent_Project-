@@ -96,3 +96,4 @@ All notable changes to StockPilot are documented in this file.
 - Deployed full-stack StockPilot (`frontend` Vite SPA, `backend` Node.js 22 container, and private `ai` Python 3.12 FastAPI/LangGraph container via private service binding) to **Vercel**: `https://stockpilot-nine-tawny.vercel.app` (`dpl_GsyLZYHnNCxKLNqA21PDBZuC4ogJ`, `READY`).
 - Verified live production `/api/v1/health` (`200`), Argon2id login + `HttpOnly` refresh token rotation (`200`), live MongoDB Atlas dashboard KPIs (`200`), AI Assistant inventory chat (`COMPLETED`), and AI Order Parse -> Procurement PO draft (`WAITING_FOR_APPROVAL`).
 - Updated `README.md`, `docs/DEPLOYMENT.md`, `docs/PROGRESS.md`, `docs/KNOWN_ISSUES.md`, and `docs/CHANGELOG.md` with verified live URL and Redis degradation note.
+- Added sanitized session summary [AI_CHAT_TRANSCRIPT_SUMMARY.md](docs/AI_CHAT_TRANSCRIPT_SUMMARY.md) covering Stages 1–8 and live deployment verification.
