@@ -23,7 +23,13 @@ const envSchema = Joi.object({
   LOG_LEVEL: Joi.string().valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent').default('info'),
 }).unknown(true);
 
-const { value, error } = envSchema.validate(process.env, { abortEarly: false });
+// Normalize Render hostport values (e.g., "stockpilot-ai-service:10000" -> "http://stockpilot-ai-service:10000")
+const rawEnv = { ...process.env };
+if (rawEnv.AI_SERVICE_URL && !/^https?:\/\//i.test(rawEnv.AI_SERVICE_URL)) {
+  rawEnv.AI_SERVICE_URL = `http://${rawEnv.AI_SERVICE_URL}`;
+}
+
+const { value, error } = envSchema.validate(rawEnv, { abortEarly: false });
 
 if (error) {
   throw new Error(`Backend environment validation failed: ${error.message}`);
