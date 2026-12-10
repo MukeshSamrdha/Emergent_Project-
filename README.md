@@ -1,6 +1,8 @@
 # StockPilot — Agentic AI-Powered Business Operations Platform
 
-**Status:** All 8 Stages Complete (Core ERP + LangGraph Multi-Agent AI + 25-Page React SaaS UI + Security & E2E Verified + CI/CD & Cloud Configs Ready).
+**Status:** Deployed Live on Vercel (`https://stockpilot-nine-tawny.vercel.app`) + MongoDB Atlas; All 8 Stages Complete (Core ERP + LangGraph Multi-Agent AI + 25-Page React SaaS UI + Security & E2E Verified).
+
+**Live Production URL:** https://stockpilot-nine-tawny.vercel.app
 
 StockPilot is a multi-tenant B2B SaaS ERP and business automation platform built for wholesale distributors, retail suppliers, and inventory-intensive SMEs. It combines a deterministic, transaction-safe core ERP (Node.js + Express + MongoDB + Redis/BullMQ) with a supervisor-orchestrated multi-agent AI service (Python + FastAPI + LangChain + LangGraph) gated by human-in-the-loop approvals.
 

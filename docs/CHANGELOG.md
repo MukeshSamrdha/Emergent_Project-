@@ -87,3 +87,12 @@ All notable changes to StockPilot are documented in this file.
 ### Added & Updated
 - Finalized `README.md`, `USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `DEMO_GUIDE.md`, `SECURITY.md` (Section 8 security verification matrix), and `PROGRESS.md`.
 - Verified complete 13-step demonstration workflow live against running services and confirmed all 20 documentation files in `/docs` are complete and up to date.
+
+---
+
+## [1.1.0] - 2026-12-10 — Production Cloud Deployment (Vercel + MongoDB Atlas)
+### Deployed & Verified
+- Provisioned and seeded live MongoDB Atlas (`cluster0.wvcg8rp.mongodb.net/stockpilot`) with multi-tenant demo workspaces (`Apex Electricals`, `Metro Hardware`, and `superadmin`).
+- Deployed full-stack StockPilot (`frontend` Vite SPA, `backend` Node.js 22 container, and private `ai` Python 3.12 FastAPI/LangGraph container via private service binding) to **Vercel**: `https://stockpilot-nine-tawny.vercel.app` (`dpl_GsyLZYHnNCxKLNqA21PDBZuC4ogJ`, `READY`).
+- Verified live production `/api/v1/health` (`200`), Argon2id login + `HttpOnly` refresh token rotation (`200`), live MongoDB Atlas dashboard KPIs (`200`), AI Assistant inventory chat (`COMPLETED`), and AI Order Parse -> Procurement PO draft (`WAITING_FOR_APPROVAL`).
+- Updated `README.md`, `docs/DEPLOYMENT.md`, `docs/PROGRESS.md`, `docs/KNOWN_ISSUES.md`, and `docs/CHANGELOG.md` with verified live URL and Redis degradation note.

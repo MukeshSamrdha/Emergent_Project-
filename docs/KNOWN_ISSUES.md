@@ -8,8 +8,8 @@
 
 | ID | Area | Description | Impact | Planned Resolution |
 | :--- | :--- | :--- | :--- | :--- |
-| **KI-001** | Local Tooling | `docker`, `mongod`, and `redis-server` are not installed on the current host's PATH. | Stage 3 integration tests verified all MongoDB ACID transactions and workflows against `mongodb-memory-server` (`MongoMemoryReplSet`); live external MongoDB/Redis connections remain unverified until Atlas/Redis Cloud `.env` URIs or Docker Desktop are configured. | Configure MongoDB Atlas + Redis Cloud `.env` URIs or install Docker Desktop for live persistent runtime. |
-| **KI-002** | Stage Scope | Stage 7 created CI/CD and production cloud/Docker configs and verified static bundle serving; external cloud deployment (Vercel/Render/Atlas) is not live yet because cloud account credentials are not provisioned in this workspace. | Live public cloud URLs are not provisioned yet; CI runs on GitHub Actions upon push. | Deploy via `DEPLOYMENT.md` once cloud credentials are supplied, and finalize Stage 8 documentation/demo. |
+| **KI-001** | Local Tooling | `docker`, `mongod`, and `redis-server` are not installed on the current host's PATH. | Integration tests run against `mongodb-memory-server` (`MongoMemoryReplSet`); cloud production uses MongoDB Atlas + Vercel container runtime. | Install Docker Desktop if full local containerized orchestration is needed. |
+| **KI-002** | Cloud Redis (`ready`) | Live Vercel multi-service deployment (`https://stockpilot-nine-tawny.vercel.app`) currently runs with `REDIS_URL=""`, while Railway Redis runs privately inside the unlinked Railway project. | `/api/v1/health` returns `200 up`, and all core ERP + AI workflows run normally with graceful Redis fallback, but `/api/v1/ready` returns `503 degraded` (`mongodb: up`, `aiService: up`, `redis: down`) and BullMQ async job queues are skipped. | Connect a TLS-enabled managed Redis (`rediss://...`, e.g., Upstash) in Vercel env vars or link GitHub to Railway (`StockPilot` project) to activate private Railway Redis. |
 
 ---
 

@@ -65,11 +65,14 @@
 - [x] Critical/high issues fixed (dev CORS allowlist `127.0.0.1:5173`, `AppError` 403 on CORS denial, `OrdersPage` default-select race condition) and `TESTING.md` updated
 - [x] **Gate:** User approval before starting Stage 7 (Deployment & CI/CD)
 
-## Stage 7: Deployment (Configurations & CI/CD Complete; External Cloud Hosting Pending User Credentials)
+## Stage 7: Deployment (Live Cloud Deployment Verified on Vercel + MongoDB Atlas)
 - [x] Production Dockerfiles hardened (non-root `appuser`), `docker-compose.yml`, `nginx/nginx.prod.conf` (TLS/HSTS), `render.yaml`, `frontend/vercel.json`
 - [x] GitHub Actions CI workflow (`.github/workflows/ci.yml`) covering Backend, AI Service, and Frontend
 - [x] Verified zero `.env` files tracked in Git and static production bundle (`dist/`) serving (`HTTP 200`)
-- [ ] External cloud provisioning (MongoDB Atlas, Redis Cloud, Render, Vercel) — pending user cloud accounts/credentials
+- [x] Provisioned and seeded live MongoDB Atlas cluster (`cluster0.wvcg8rp.mongodb.net/stockpilot`)
+- [x] Deployed full stack (Vite `frontend` + Node `backend` container + private Python FastAPI/LangGraph `ai` container) live on Vercel: `https://stockpilot-nine-tawny.vercel.app`
+- [x] Verified live production auth, refresh rotation, MongoDB dashboard KPIs, AI Assistant chat, and multi-agent AI order-to-PO proposal flow
+- [ ] Configure managed TLS Redis (`REDIS_URL`) on Vercel to enable BullMQ background queues and switch `/api/v1/ready` from `degraded` (`redis: down`) to `200 ready`
 - [x] **Gate:** User approval before starting Stage 8 (Final Documentation & Demo Verification)
 
 ## Stage 8: Final Documentation & Demo Verification (Completed)

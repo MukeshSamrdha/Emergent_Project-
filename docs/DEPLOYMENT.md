@@ -88,11 +88,14 @@
 - [x] Production startup fails fast if default dev secrets (`JWT_ACCESS_SECRET`, `INTERNAL_SERVICE_TOKEN`, `INTERNAL_HMAC_SECRET`) are still active.
 - [x] Zero `.env` files tracked in Git (`git ls-files` audited).
 - [x] Nginx blocks external `/api/internal/` requests (`403`).
-- [ ] **External Cloud Verification:** Live Render/Vercel/Atlas URLs are pending user cloud account provisioning and credentials.
+- [x] **External Cloud Verification:** Deployed and verified live on Vercel Multi-Service (`https://stockpilot-nine-tawny.vercel.app`) backed by MongoDB Atlas (`cluster0.wvcg8rp.mongodb.net/stockpilot`).
 
 ---
 
 ## 6. Verification Status (2026-12-10)
 
-- **Verified Locally:** Production `vite build` (`dist/`) served via `vite preview` at `http://127.0.0.1:4173/` (`HTTP 200`), zero `.env` files committed, GitHub Actions CI workflow pushed to `main`.
-- **Not Yet Provisioned Externally:** Live cloud hosting (Vercel/Render/Atlas/Redis Cloud) and `docker compose up` (Docker not installed on current host).
+- **Deployed & Verified Live (Vercel + MongoDB Atlas):**
+  - **Live URL:** `https://stockpilot-nine-tawny.vercel.app` (Deployment ID: `dpl_GsyLZYHnNCxKLNqA21PDBZuC4ogJ`, state: `READY`).
+  - **Architecture:** Single Vercel project (`stockpilot`) using Vercel Services (`frontend` Vite SPA, `backend` Node.js 22 container, and private `ai` Python 3.12 FastAPI + LangGraph container via private service binding `AI_SERVICE_URL`).
+  - **Verified Live Endpoints:** `GET /` (`200`), `GET /api/v1/health` (`200`), `POST /api/v1/auth/login` + `HttpOnly` cookie (`200`), `POST /api/v1/auth/refresh` rotation (`200`), `GET /api/v1/dashboard/summary` (`200` against live MongoDB Atlas), `POST /api/v1/ai/conversations/:id/messages` (`COMPLETED`), and `POST /api/v1/ai/orders/parse` (`WAITING_FOR_APPROVAL` with multi-agent procurement proposal).
+  - **Redis Note:** `/api/v1/ready` currently reports `503 degraded` (`mongodb: up`, `aiService: up`, `redis: down`) on Vercel because `REDIS_URL` is blank; core ERP and AI workflows operate normally with graceful Redis fallback. A Railway project (`StockPilot`) with Redis (`redis:8.2`) is also provisioned if always-on Railway container hosting is desired later (requires authorizing the Railway GitHub App on the repository).
