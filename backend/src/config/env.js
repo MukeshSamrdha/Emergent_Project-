@@ -12,7 +12,7 @@ const envSchema = Joi.object({
   JWT_ACCESS_EXPIRES_IN: Joi.string().default('15m'),
   JWT_REFRESH_EXPIRES_DAYS: Joi.number().integer().min(1).max(90).default(7),
   COOKIE_SECURE: Joi.boolean().truthy('true').falsy('false').default(false),
-  CORS_ALLOWED_ORIGINS: Joi.string().default('http://localhost:5173'),
+  CORS_ALLOWED_ORIGINS: Joi.string().default('http://localhost:5173,http://127.0.0.1:5173'),
   AI_SERVICE_URL: Joi.string().uri({ allowRelative: false }).default('http://localhost:8000'),
   INTERNAL_SERVICE_TOKEN: Joi.string().min(16).default('dev-internal-service-token-change-prod'),
   INTERNAL_HMAC_SECRET: Joi.string().min(16).default('dev-internal-hmac-secret-change-prod'),

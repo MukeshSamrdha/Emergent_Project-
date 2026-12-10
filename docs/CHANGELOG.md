@@ -57,3 +57,15 @@ All notable changes to StockPilot are documented in this file.
   - Core ERP: `DashboardPage` (Recharts AreaChart + date filters), `InventoryPage`, `ProductDetailsPage` (ledger, supplier comparison, AI demand forecast), `CustomersPage`, `SuppliersPage` (catalog mapping & comparison tool), `OrdersPage` (multi-line builder + AI parser), `OrderDetailsPage`, `ProcurementPage`, `PurchaseOrdersPage` (partial/full goods receipt), `FinancePage`, `InvoicesPage` (payments & Razorpay test order), `PaymentsPage`, `ShipmentsPage`, `ReportsPage` (Recharts BarChart + CSV export).
   - Agentic AI & Settings: `AiAssistantPage`, `AgentActivityPage`, `ApprovalCentrePage`, `NotificationsPage`, `UsersManagementPage` (incl. Super Admin tenant controls), `OrganizationSettingsPage` (incl. audit logs), `ProfileSecurityPage` (session revocation).
 - Verified production Vite bundle (`npm run build`: 2,086 modules transformed cleanly).
+
+---
+
+## [0.6.0] - 2026-12-10 — Stage 6: Testing & Security Hardening
+### Added
+- `backend/tests/stage6.securityHardening.test.js`: Automated checks for expired JWT (`401 TOKEN_EXPIRED`), JSON body NoSQL `$` operator injection (`400`), cross-tenant Order/Invoice/PO access (`404`), invalid AI tool arguments (`400`), and spoofed Razorpay webhook signatures (`401`).
+- `ai-service/tests/test_security_timeouts.py`: Verified `504 AGENT_TIMEOUT` enforcement when workflow exceeds `agent_timeout_seconds`.
+- `frontend/e2e/stockpilot.spec.js` & `frontend/playwright.config.js`: Real Chromium E2E tests covering business registration -> onboarding -> dashboard, and login -> order creation -> AI PO draft -> Approval Centre execution -> Agent Activity Centre -> Invoices.
+
+### Fixed
+- Expanded default dev `CORS_ALLOWED_ORIGINS` (`backend/src/config/env.js` and `.env.example`) to include `http://127.0.0.1:5173` alongside `http://localhost:5173`, and changed CORS denial error to `403 AppError` (`backend/src/app.js`).
+- Fixed `OrdersPage.jsx` default `<select>` state synchronization race condition when customer/product data loads after modal interaction.

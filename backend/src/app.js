@@ -8,6 +8,7 @@ import pinoHttp from 'pino-http';
 
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
+import { AppError } from './utils/AppError.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
 import { sanitizeRequestMiddleware } from './middleware/sanitize.js';
 import { notFoundHandler, globalErrorHandler } from './middleware/errorHandler.js';
@@ -58,7 +59,7 @@ export function createApp() {
         if (!origin || env.corsAllowedOrigins.includes(origin)) {
           return callback(null, true);
         }
-        return callback(new Error(`CORS origin denied: ${origin}`));
+        return callback(new AppError(`CORS origin denied: ${origin}`, { statusCode: 403, code: 'CORS_DENIED' }));
       },
       credentials: true,
     }),

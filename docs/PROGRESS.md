@@ -1,6 +1,6 @@
 # StockPilot — Development Progress Tracker
 
-**Current Stage:** Stage 5 — Frontend Integration (Completed, Awaiting User Approval for Stage 6)  
+**Current Stage:** Stage 6 — Testing & Security Hardening (Completed, Awaiting User Approval for Stage 7)  
 **Last Updated:** 2026-12-10  
 
 ---
@@ -57,12 +57,13 @@
 - [x] Implement Axios silent refresh-token interceptor, `AuthContext`, `ToastContext`, custom CSS design system, Recharts dashboards, and responsive sidebar shell
 - [x] Remove all placeholder/static state; enforce loading, error, empty, and toast states across views
 - [x] Verify Vite production build (`npm run build`: 2,086 modules transformed)
-- [ ] **Gate:** User approval before starting Stage 6 (Full Security & Playwright E2E Verification)
+- [x] **Gate:** User approval before starting Stage 6 (Full Security & Playwright E2E Verification)
 
-## Stage 6: Testing & Security Hardening (Pending)
-- [ ] Full unit, integration, Supertest, Pytest, and Playwright E2E suites executed
-- [ ] Cross-tenant isolation, concurrency, payment webhook, and prompt-injection tests verified
-- [ ] Critical/high issues fixed and `TESTING.md` updated with actual results
+## Stage 6: Testing & Security Hardening (Completed — 29/29 Backend + 12/12 Python + 2/2 Playwright E2E)
+- [x] Full unit, integration, Supertest (29/29), Pytest (12/12), Vite build, and Playwright browser E2E (2/2) suites executed after final fixes
+- [x] Cross-tenant isolation, concurrency, JWT expiry, NoSQL injection, Razorpay webhook signature, agent 504 timeout, and prompt-injection tests verified
+- [x] Critical/high issues fixed (dev CORS allowlist `127.0.0.1:5173`, `AppError` 403 on CORS denial, `OrdersPage` default-select race condition) and `TESTING.md` updated
+- [ ] **Gate:** User approval before starting Stage 7 (Deployment & CI/CD)
 
 ## Stage 7: Deployment (Pending)
 - [ ] Production Docker builds, Nginx config, CI/CD GitHub Actions workflow

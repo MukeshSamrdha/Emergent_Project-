@@ -41,3 +41,7 @@
 | Stage 4 | 2026-12-10 | Full Backend Suite (`npm test` incl. `stage4.aiAndApprovals.test.js`) | 24 | 24 | 0 | Added RBAC internal tool denial + `AgentToolCall` logging, Approval Centre PO execution + `AuditLog`, and `503` AI outage graceful degradation |
 | Stage 4 | 2026-12-10 | Live Node <-> Python Multi-Agent Probe | 4 | 4 | 0 | Verified live `/api/v1/ai/orders/parse` (`ORDER_INTELLIGENCE -> INVENTORY -> PROCUREMENT`), 12 logged tool calls, Approval execution (`PO APPROVED`), and `/api/v1/ai/forecasts/demand` |
 | Stage 5 | 2026-12-10 | Frontend Production Build (`vite build`) | 1 | 1 | 0 | All 25 pages & Recharts/Lucide/Router dependencies bundled cleanly (2,086 modules transformed in 29.20s) |
+| Stage 6 | 2026-12-10 | Full Backend Suite (`npm test`) | 29 | 29 | 0 | 8 files incl. `stage6.securityHardening.test.js` (expired JWT, body NoSQL injection, cross-tenant Order/Invoice/PO, invalid tool args, spoofed Razorpay webhook) |
+| Stage 6 | 2026-12-10 | Full Python AI Suite (`pytest -v`) | 12 | 12 | 0 | Includes `test_security_timeouts.py` (`504 AGENT_TIMEOUT`), prompt injection, forecasting, MAD anomaly detection, LangGraph routing |
+| Stage 6 | 2026-12-10 | Playwright Chromium E2E (`npm run test:e2e`) | 2 | 2 | 0 | Verified live browser registration->onboarding->dashboard, login->order creation->AI Assistant PO proposal->Approval Centre execution->Agent Activity->Invoices |
+| Stage 6 | 2026-12-10 | Post-Fix Vite Production Build | 1 | 1 | 0 | Verified clean production bundle (`dist/`) after `OrdersPage.jsx` fix |

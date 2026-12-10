@@ -55,6 +55,14 @@ export default function OrdersPage() {
       setCustomers(custList);
       setProducts(prodList);
       if (custList[0]) setAiCustomerId((prev) => prev || custList[0]._id);
+      setOrderForm((prev) => ({
+        ...prev,
+        customerId: prev.customerId || custList[0]?._id || '',
+        items: prev.items.map((item) => ({
+          ...item,
+          productId: item.productId || prodList[0]?._id || '',
+        })),
+      }));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -70,10 +78,13 @@ export default function OrdersPage() {
     e.preventDefault();
     try {
       const res = await apiClient.post('/orders', {
-        customerId: orderForm.customerId || undefined,
+        customerId: orderForm.customerId || customers[0]?._id || undefined,
         submitImmediately: orderForm.submitImmediately,
         notes: orderForm.notes,
-        items: orderForm.items.map((i) => ({ productId: i.productId, quantity: Number(i.quantity) })),
+        items: orderForm.items.map((i) => ({
+          productId: i.productId || products[0]?._id,
+          quantity: Number(i.quantity),
+        })),
       });
       notify(`Order ${res.data.data.orderNumber} created`, 'success');
       setShowOrderModal(false);
