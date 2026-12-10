@@ -80,3 +80,10 @@ All notable changes to StockPilot are documented in this file.
 - `nginx/nginx.prod.conf`: Production HTTPS/TLS + HSTS Nginx reverse proxy template.
 - Hardened `backend/Dockerfile` and `ai-service/Dockerfile` to run as non-root `appuser`.
 - Audited Git repository (zero `.env` files tracked) and verified static `dist/` production preview serving (`HTTP 200`).
+
+---
+
+## [1.0.0] - 2026-12-10 — Stage 8: Final Documentation & End-to-End Verification
+### Added & Updated
+- Finalized `README.md`, `USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `DEMO_GUIDE.md`, `SECURITY.md` (Section 8 security verification matrix), and `PROGRESS.md`.
+- Verified complete 13-step demonstration workflow live against running services and confirmed all 20 documentation files in `/docs` are complete and up to date.

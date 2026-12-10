@@ -129,6 +129,7 @@ export default function OrdersPage() {
             <button
               type="button"
               className="sp-btn sp-btn-primary"
+              disabled={loading || products.length === 0}
               onClick={() => {
                 setOrderForm({
                   customerId: customers[0]?._id || '',

@@ -27,6 +27,7 @@ test.describe('StockPilot Full-Stack E2E Workflows', () => {
 
     // Create a structured order via /orders
     await page.goto('/orders');
+    await expect(page.getByText('ORD-2026-00001')).toBeVisible();
     await page.getByRole('button', { name: 'Create Order' }).click();
     await page.locator('.sp-modal button[type="submit"]').click();
     await expect(page).toHaveURL(/\/orders\/[0-9a-f]{24}/);

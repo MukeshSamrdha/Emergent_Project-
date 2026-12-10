@@ -71,3 +71,21 @@ Security controls reduce risk but do not guarantee invulnerability. Current desi
 - Local dev uses HTTP without TLS; HTTPS termination via Nginx/cloud load balancer is mandatory in production.
 - Single-region Redis/MongoDB defaults require managed backups and network-level VPC/IP allowlisting in production.
 - Multi-agent prompt injection remains an evolving risk area; defense relies on strict tool permissions + human approval gates rather than prompt wording alone.
+
+---
+
+## 8. Security Testing Verification Summary (Stage 6)
+
+| Control | Verification Test | Status |
+| :--- | :--- | :--- |
+| Password Hashing | Argon2id `$argon2id$` prefix & verification (`moduleA.auth.test.js`) | Verified (Pass) |
+| Refresh Token Reuse Detection | Family revocation upon replayed cookie (`moduleA.auth.test.js`) | Verified (Pass) |
+| Expired JWT Rejection | `401 TOKEN_EXPIRED` (`stage6.securityHardening.test.js`) | Verified (Pass) |
+| Brute-Force Lockout | `423 ACCOUNT_LOCKED` after 5 failed attempts (`moduleA.auth.test.js`) | Verified (Pass) |
+| Multi-Tenant Isolation | Cross-tenant Users, Products, Orders, Invoices, POs, and AI Tools return `404` / empty (`moduleA`, `moduleCD`, `stage4`, `stage6`) | Verified (Pass) |
+| NoSQL Operator Injection | `$` and `.` keys blocked in query & JSON body (`foundation`, `stage6`) | Verified (Pass) |
+| Internal Service HMAC Auth | Missing/stale/tampered signatures rejected; valid HMAC accepted (`foundation`) | Verified (Pass) |
+| AI Tool RBAC Enforcement | `WAREHOUSE_EMPLOYEE` denied finance tool (`403` + `DENIED` log) (`stage4`) | Verified (Pass) |
+| Prompt Injection Guard | Injection phrases detected, wrapped, and neutralized (`test_agents_and_analytics.py`) | Verified (Pass) |
+| Razorpay Webhook Verification | Tampered signature rejected (`401`); duplicate webhook deduplicated (`moduleGHB`, `stage6`) | Verified (Pass) |
+| Secret Hygiene | Zero `.env` files tracked in Git (`git ls-files` audit) | Verified (Pass) |
