@@ -9,7 +9,7 @@
 | ID | Area | Description | Impact | Planned Resolution |
 | :--- | :--- | :--- | :--- | :--- |
 | **KI-001** | Local Tooling | `docker`, `mongod`, and `redis-server` are not installed on the current host's PATH. | Stage 3 integration tests verified all MongoDB ACID transactions and workflows against `mongodb-memory-server` (`MongoMemoryReplSet`); live external MongoDB/Redis connections remain unverified until Atlas/Redis Cloud `.env` URIs or Docker Desktop are configured. | Configure MongoDB Atlas + Redis Cloud `.env` URIs or install Docker Desktop for live persistent runtime. |
-| **KI-002** | Stage Scope | Stage 6 completed full automated Backend, Python AI, Security, and Playwright browser E2E testing; CI/CD & cloud deployment (Stage 7) and final guides/report (Stage 8) are pending. | Not yet deployed to cloud hosting; local dev runs on `MongoMemoryReplSet` until Atlas/Docker/Redis URIs are configured. | Proceed to Stage 7 upon user approval. |
+| **KI-002** | Stage Scope | Stage 7 created CI/CD and production cloud/Docker configs and verified static bundle serving; external cloud deployment (Vercel/Render/Atlas) is not live yet because cloud account credentials are not provisioned in this workspace. | Live public cloud URLs are not provisioned yet; CI runs on GitHub Actions upon push. | Deploy via `DEPLOYMENT.md` once cloud credentials are supplied, and finalize Stage 8 documentation/demo. |
 
 ---
 

@@ -1,6 +1,6 @@
 # StockPilot — Development Progress Tracker
 
-**Current Stage:** Stage 6 — Testing & Security Hardening (Completed, Awaiting User Approval for Stage 7)  
+**Current Stage:** Stage 7 — Deployment & CI/CD Configuration (Completed, Awaiting User Approval for Stage 8)  
 **Last Updated:** 2026-12-10  
 
 ---
@@ -63,11 +63,14 @@
 - [x] Full unit, integration, Supertest (29/29), Pytest (12/12), Vite build, and Playwright browser E2E (2/2) suites executed after final fixes
 - [x] Cross-tenant isolation, concurrency, JWT expiry, NoSQL injection, Razorpay webhook signature, agent 504 timeout, and prompt-injection tests verified
 - [x] Critical/high issues fixed (dev CORS allowlist `127.0.0.1:5173`, `AppError` 403 on CORS denial, `OrdersPage` default-select race condition) and `TESTING.md` updated
-- [ ] **Gate:** User approval before starting Stage 7 (Deployment & CI/CD)
+- [x] **Gate:** User approval before starting Stage 7 (Deployment & CI/CD)
 
-## Stage 7: Deployment (Pending)
-- [ ] Production Docker builds, Nginx config, CI/CD GitHub Actions workflow
-- [ ] Cloud deployment & live health/auth/workflow verification
+## Stage 7: Deployment (Configurations & CI/CD Complete; External Cloud Hosting Pending User Credentials)
+- [x] Production Dockerfiles hardened (non-root `appuser`), `docker-compose.yml`, `nginx/nginx.prod.conf` (TLS/HSTS), `render.yaml`, `frontend/vercel.json`
+- [x] GitHub Actions CI workflow (`.github/workflows/ci.yml`) covering Backend, AI Service, and Frontend
+- [x] Verified zero `.env` files tracked in Git and static production bundle (`dist/`) serving (`HTTP 200`)
+- [ ] External cloud provisioning (MongoDB Atlas, Redis Cloud, Render, Vercel) — pending user cloud accounts/credentials
+- [ ] **Gate:** User approval before starting Stage 8 (Final Documentation & Demo Verification)
 
 ## Stage 8: Final Documentation & Demo (Pending)
 - [ ] Finalize `README.md`, `USER_GUIDE.md`, `DEVELOPER_GUIDE.md`, `DEMO_GUIDE.md`, security & test reports

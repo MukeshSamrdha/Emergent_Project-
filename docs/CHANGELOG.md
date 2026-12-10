@@ -69,3 +69,14 @@ All notable changes to StockPilot are documented in this file.
 ### Fixed
 - Expanded default dev `CORS_ALLOWED_ORIGINS` (`backend/src/config/env.js` and `.env.example`) to include `http://127.0.0.1:5173` alongside `http://localhost:5173`, and changed CORS denial error to `403 AppError` (`backend/src/app.js`).
 - Fixed `OrdersPage.jsx` default `<select>` state synchronization race condition when customer/product data loads after modal interaction.
+
+---
+
+## [0.7.0] - 2026-12-10 — Stage 7: Deployment & CI/CD Configuration
+### Added
+- `.github/workflows/ci.yml`: Automated CI pipeline running Backend Vitest (29 tests), Python AI Pytest (12 tests), and Frontend Vite build on every push/PR to `main`.
+- `render.yaml`: Render Blueprint for `stockpilot-backend` and private `stockpilot-ai-service`.
+- `frontend/vercel.json`: Vercel SPA routing rewrites and security headers.
+- `nginx/nginx.prod.conf`: Production HTTPS/TLS + HSTS Nginx reverse proxy template.
+- Hardened `backend/Dockerfile` and `ai-service/Dockerfile` to run as non-root `appuser`.
+- Audited Git repository (zero `.env` files tracked) and verified static `dist/` production preview serving (`HTTP 200`).
